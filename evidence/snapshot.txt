@@ -1,0 +1,7 @@
+[2026-12-29 11:09:16,010] INFO in app: {"timestamp": "2026-12-29T16:09:16.010923+00:00", "level": "info", "route": "/login", "method": "GET", "status": 200, "ms": 3.461}
+[2026-12-29 11:09:16,097] INFO in app: {"timestamp": "2026-12-29T16:09:16.097172+00:00", "level": "info", "route": "/login", "method": "POST", "status": 302, "ms": 85.046}
+[2026-12-29 11:09:16,104] INFO in app: {"timestamp": "2026-12-29T16:09:16.104915+00:00", "level": "info", "route": "/", "method": "GET", "status": 200, "ms": 6.727}
+[2026-12-29 11:09:16,106] INFO in app: {"timestamp": "2026-12-29T16:09:16.106717+00:00", "level": "info", "route": "/health", "method": "GET", "status": 200, "ms": 0.375}
+[2026-12-29 11:09:16,107] INFO in app: {"timestamp": "2026-12-29T16:09:16.107529+00:00", "level": "info", "route": "/health", "method": "GET", "status": 200, "ms": 0.221}
+GET /health: 200 {'status': 'ok'}
+Respuestas HTML guardadas. Son instantáneas, no capturas de navegador ni aplicaciones autónomas.

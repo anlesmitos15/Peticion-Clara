@@ -3,7 +3,7 @@ Proyecto académico original de PQRSD con datos ficticios. No es un sistema inst
 
 ## Windows: primera ejecución
 1. Instalar Python 3.12 de python.org (activar Add Python to PATH), Git de git-scm.com y opcional VS Code. Instalar Docker Desktop solamente para la fase Docker (WSL2).
-2. Extraer el ZIP, entrar en carpeta proyecto, abrir PowerShell en la carpeta que contiene run.py.
+2. Clonar este repositorio o descargar Code > Download ZIP. Extraerlo y abrir PowerShell en la carpeta que contiene run.py.
 3. Ejecutar línea por línea:
 ```powershell
 py -3.12 -m venv .venv
@@ -41,13 +41,15 @@ docker logs --tail 20 aca
 ```
 Abrir http://127.0.0.1:8000, usar contraseña elegida para Docker. Detener: docker stop aca. Reiniciar: docker start aca. No subir .env; no exponer puertos a internet.
 ## GitHub
-El ZIP contiene proyecto y un bundle de historial local. Desde carpeta que contiene proyecto.bundle, ejecutar git clone proyecto.bundle aca-pqrsd, entrar a aca-pqrsd. El historial tiene baseline y refinamiento. Crear repositorio vacío en GitHub (sin README), público o con acceso al docente. En el clon:
+Repositorio público: https://github.com/anlesmitos15/Peticion-Clara
+
+Para obtener el proyecto:
 ```powershell
-git remote remove origin
-git remote add origin https://github.com/TU-USUARIO/TU-REPO.git
-git push -u origin main
-git push origin --tags
+git clone https://github.com/anlesmitos15/Peticion-Clara.git
+cd Peticion-Clara
 ```
-Abrir pestaña Actions, workflow Calidad y empaquetado. Capturar ejecución real (verde solo si todos los pasos pasan). Si falla, abrir paso y corregir; no ignorar auditoría. Agregar URL al informe. Para revisión: crear rama (git switch -c docs/revision), cambiar README, commit, push, abrir PR hacia main; revisar cambios y fusionar. Si es individual, documentar autorrevisión real; no inventar revisor.
+El historial remoto diferencia la primera versión y el refinamiento. Las carpetas baseline y refined contienen ambas versiones; los reportes de laboratorio están en evidence. El historial local original se conserva en evidence/git_history.txt (los identificadores de los commits remotos son nuevos).
+
+Abrir la pestaña Actions para verificar el workflow Calidad y empaquetado. Conservar los resultados reales de cada ejecución; si falla, abrir el paso correspondiente y corregirlo. No afirmar que se ejecutó correctamente si el estado no es verde.
 ## Evidencias
-Capturas reales incluidas si pudieron ejecutarse. Repetir en Windows: 01 inicial, 02 ingreso, 03 tablero, 04 registro, 05 prueba edición, 06 health, 07 pytest, 08 cobertura, 09 linter, 10 auditoría, 11 carga, 12 docker ps/health, 13 GitHub Actions y commits. No mostrar contraseña o .env. Guardar captura con fecha y comando visible. Reportar métricas reales de tu entorno y anexar reportes. El resultado local no equivale a producción.
+Reportes reales de laboratorio incluidos; las capturas desde navegador se deben realizar en Windows. Repetir en Windows: 01 inicial, 02 ingreso, 03 tablero, 04 registro, 05 prueba edición, 06 health, 07 pytest, 08 cobertura, 09 linter, 10 auditoría, 11 carga, 12 docker ps/health, 13 GitHub Actions y commits. No mostrar contraseña o .env. Guardar captura con fecha y comando visible. Reportar métricas reales de tu entorno y anexar reportes. El resultado local no equivale a producción.

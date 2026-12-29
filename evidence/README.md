@@ -1,0 +1,2 @@
+# Evidencia
+Resultados reales del laboratorio Linux del 29/12/2026. En Windows generar resultados nuevos y tomar capturas locales. Los HTML son reportes de coverage o respuestas auténticas servidas por Flask; no son capturas de navegador. El intento de captura falló por falta del ejecutable Chromium. Los logs HTTP, reportes de auditoría, carga y pruebas no contienen credenciales reales; cualquier valor de prueba de código está diseñado exclusivamente para bases temporales. CI y Docker aún no se ejecutaron. 

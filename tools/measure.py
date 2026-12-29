@@ -34,6 +34,7 @@ def measure(version, directory, n=5000, requests=300, concurrency=8):
         port=sock.getsockname()[1]
     base=f"http://127.0.0.1:{port}"
     env={**os.environ,"MEASURE_PASSWORD":secrets.token_hex(16)}
+    Path("evidence").mkdir(exist_ok=True)
     log_path=Path("evidence")/f"http_{version}.log"
     with log_path.open("w",encoding="utf-8") as log:
         proc=subprocess.Popen([sys.executable,"-m","tools.measure","serve",version,str(port),str(Path(directory)/f"{version}.sqlite"),str(n)],env=env,stdout=log,stderr=log)

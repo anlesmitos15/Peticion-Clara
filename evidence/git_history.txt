@@ -1,0 +1,8 @@
+* f99b61e docs: agregar diagrama C4 legible
+* c256508 docs: anexar resultados de laboratorio verificados
+* 0fb855b fix: crear carpeta de evidencias al ejecutar benchmark
+*   90c1c00 merge: integrar refinamiento académico
+|\  
+| * 049dcf9 refactor: separar dominio y persistencia; agregar autenticación y QA
+|/  
+* 4ddaec7 feat: crear MVP local y prueba de línea base

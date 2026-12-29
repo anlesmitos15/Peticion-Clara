@@ -1,0 +1,13 @@
+digraph C4 {
+ graph [rankdir=TB, bgcolor="white", fontname="DejaVu Sans", nodesep=.4, ranksep=.45];
+ node [shape=box, style="rounded,filled", color="#3B6470", fillcolor="#EDF5F6", fontname="DejaVu Sans", fontsize=12, margin=".15,.08"];
+ edge [color="#52717A", fontname="DejaVu Sans", fontsize=10];
+ u [label="Operador académico\nNavegador"];
+ subgraph cluster_system { label="Petición Clara — contenedor Docker / laboratorio"; color="#9DB4BB"; style="rounded"; w [label="Waitress\nServidor WSGI"]; a [label="Flask\nRutas · sesión · CSRF"]; d [label="Dominio\nValidación y semáforo"]; r [label="Repositorio\nConsultas SQL"]; db [shape=cylinder,label="SQLite\nVolumen de datos"]; l [label="Logs JSON\n/health"];
+ w -> a; a -> d; a -> r; r -> db; a -> l;
+ {rank=same;d;r;l}
+ }
+ u -> w [label="HTTP local"];
+ ci [label="GitHub Actions\nLint · QA · auditoría · build",fillcolor="#F4F2EB"]; ci -> w [style=dashed,label="Imagen (pendiente ejecutar)"];
+ {rank=same;u;ci}
+}

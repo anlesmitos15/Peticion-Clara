@@ -1,0 +1,26 @@
+[
+  {
+    "version": "initial",
+    "rows": 5000,
+    "requests": 300,
+    "concurrency": 8,
+    "p95_ms": 8446.41,
+    "median_ms": 3606.631,
+    "rps": 2.01,
+    "errors": 4,
+    "error_pct": 1.33,
+    "elapsed_s": 149.347
+  },
+  {
+    "version": "refined",
+    "rows": 5000,
+    "requests": 300,
+    "concurrency": 8,
+    "p95_ms": 75.397,
+    "median_ms": 26.677,
+    "rps": 244.27,
+    "errors": 0,
+    "error_pct": 0.0,
+    "elapsed_s": 1.228
+  }
+]
