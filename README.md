@@ -1,2 +1,3 @@
-# Peticion-Clara
-Sistema de seguimiento y control de PQRSD – ACA Final CUN.
+# Petición Clara
+
+Versión inicial del prototipo académico de seguimiento PQRSD. Datos ficticios. Ejecutar únicamente en localhost.
