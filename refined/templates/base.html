@@ -1,0 +1,4 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Petición Clara | ACA</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body>
+<header><a class="brand" href="/">Petición Clara</a><span>Laboratorio académico</span>{% if session.authenticated %}<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf()}}"><button class="quiet">Cerrar sesión</button></form>{% endif %}</header>
+<main>{% for msg in get_flashed_messages() %}<div role="status" class="notice">{{msg}}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>Datos ficticios · No conectado a sistemas institucionales</footer></body></html>

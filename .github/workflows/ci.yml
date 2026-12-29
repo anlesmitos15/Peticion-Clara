@@ -1,0 +1,33 @@
+name: Calidad y empaquetado
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check refined tests tools run.py seed.py
+      - run: python -m pytest tests/test_refined.py --cov=refined --cov-fail-under=70 --cov-report=term --cov-report=html:coverage
+      - run: python -m bandit -r refined -ll
+      - run: python -m pip_audit -r requirements.txt --no-deps
+      - run: docker build -t peticion-clara:ci .
+      - name: Smoke test del contenedor
+        run: |
+          SECRET_KEY=$(python -c 'import secrets;print(secrets.token_hex(32))')
+          PASSWORD_HASH=$(python -c 'import secrets;from werkzeug.security import generate_password_hash;print(generate_password_hash(secrets.token_hex(32)))')
+          docker run -d --name aca-ci -p 127.0.0.1:8000:8000 -e "SECRET_KEY=$SECRET_KEY" -e "PASSWORD_HASH=$PASSWORD_HASH" peticion-clara:ci
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000/health && exit 0; sleep 1; done
+          docker logs aca-ci
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura
+          path: coverage/

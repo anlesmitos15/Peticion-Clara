@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+evidence
+docs
+baseline
+tests
+data
+*.sqlite*
+__pycache__
